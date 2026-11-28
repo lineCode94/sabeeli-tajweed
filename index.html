@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مراجعة دليل سبيلي للتجويد</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3efe6;--bg2:#e8efe9;--surface:#fffdf8;--ink:#0d2b29;--muted:#62757200;--muted:#5f7370;--line:#dcd6c6;--main:#0b5d52;--main2:#0a4a42;--onmain:#fdf8ea;--gold:#b98a2e;--goldsoft:#f1e4c3;--ok:#1d7a46;--bad:#a8372c;--okbg:#e3f2e8;--badbg:#f7e2de;--shadow:0 1px 2px rgba(13,43,41,.06),0 10px 30px -12px rgba(13,43,41,.25);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#081a18;--bg2:#0c2623;--surface:#10302c;--ink:#f1ead6;--muted:#9fb5ae;--line:#25463f;--main:#1b8a7a;--main2:#136a5e;--onmain:#fdf8ea;--gold:#e2bd6b;--goldsoft:#3a3220;--ok:#7bd8a2;--bad:#f09186;--okbg:#14382b;--badbg:#3c201d;--shadow:0 10px 30px -12px rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{--bg:#081a18;--bg2:#0c2623;--surface:#10302c;--ink:#f1ead6;--muted:#9fb5ae;--line:#25463f;--main:#1b8a7a;--main2:#136a5e;--onmain:#fdf8ea;--gold:#e2bd6b;--goldsoft:#3a3220;--ok:#7bd8a2;--bad:#f09186;--okbg:#14382b;--badbg:#3c201d;--shadow:0 10px 30px -12px rgba(0,0,0,.6)}
+html{min-height:100%;scroll-padding-top:env(safe-area-inset-top,0px);background:linear-gradient(180deg,var(--bg2),var(--bg) 340px) no-repeat,var(--bg)}
+*{box-sizing:border-box}
+body{margin:0;background:transparent;color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.7;min-height:100%}
+main{max-width:660px;margin:0 auto;padding:28px 18px 48px}
+header{text-align:center;padding:10px 0 22px}
+.orn{display:block;margin:0 auto 6px;width:54px;height:54px;color:var(--gold)}
+h1{font-family:Amiri,'Times New Roman',serif;font-size:2.6rem;line-height:1.2;margin:0;color:var(--ink);font-weight:700}
+.sub{color:var(--muted);margin:6px 0 0;font-size:.95rem}
+.rule{height:1px;margin:18px auto 0;width:140px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:stretch}
+.tabs{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px;flex:1;min-width:190px;box-shadow:var(--shadow)}
+.tabs button{flex:1;border:0;background:none;color:var(--muted);font:600 1rem Cairo,Tahoma,sans-serif;padding:9px;border-radius:10px;cursor:pointer;transition:background .2s,color .2s}
+.tabs button[aria-selected=true]{background:linear-gradient(160deg,var(--main),var(--main2));color:var(--onmain)}
+.dd{position:relative;flex:1.2;min-width:200px}
+.dd-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font:600 1rem Cairo,Tahoma,sans-serif;cursor:pointer;box-shadow:var(--shadow);height:100%;text-align:start}
+.dd-btn:hover{border-color:var(--gold)}
+.dd-btn small{display:block;font-weight:400;color:var(--muted);font-size:.72rem;line-height:1.2}
+.chev{width:18px;height:18px;flex:none;color:var(--gold);transition:transform .2s}
+.dd.open .chev{transform:rotate(180deg)}
+.dd-list{position:absolute;top:calc(100% + 8px);inset-inline:0;z-index:20;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px -15px rgba(8,26,24,.45);padding:6px;max-height:min(340px,55vh);overflow:auto;margin:0;list-style:none}
+.dd-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:10px;cursor:pointer;font-size:.97rem}
+.dd-list li:hover,.dd-list li.act{background:var(--goldsoft)}
+.dd-list li[aria-selected=true]{color:var(--main);font-weight:700}
+.dd-list li[aria-selected=true]::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);margin-inline-end:-2px}
+.dd-list .n{margin-inline-start:auto;font-size:.78rem;color:var(--muted);background:var(--bg);border-radius:20px;padding:0 9px}
+button:focus-visible,.card:focus-visible,.dd-list:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.prog{height:5px;border-radius:5px;background:var(--line);overflow:hidden;margin:2px 0 8px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--main));transition:width .3s}
+.count{color:var(--muted);font-size:.88rem;margin:0 0 10px}
+.card{perspective:1100px;height:290px;cursor:pointer;margin-bottom:16px}
+.in{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.card.flip .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:30px 26px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:auto;box-shadow:var(--shadow)}
+.front{background:var(--surface);border:1px solid var(--line)}
+.front::before{content:"";position:absolute;inset:9px;border:1px solid var(--gold);border-radius:15px;opacity:.55;pointer-events:none}
+.back{transform:rotateY(180deg);background:linear-gradient(155deg,var(--main),var(--main2));color:var(--onmain)}
+.back::before{content:"";position:absolute;inset:9px;border:1px solid rgba(253,248,234,.35);border-radius:15px;pointer-events:none}
+.tag{position:absolute;top:20px;font-size:.78rem;color:var(--gold);background:var(--goldsoft);padding:1px 12px;border-radius:20px}
+.back .tag{background:rgba(253,248,234,.14);color:var(--onmain)}
+.q{font-family:Amiri,serif;font-size:1.7rem;line-height:1.65}
+.a{font-family:Amiri,serif;font-size:1.5rem;line-height:1.7}
+.hint{position:absolute;bottom:20px;font-size:.78rem;color:var(--muted)}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+.nav .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px}
+.nav .btn svg{width:18px;height:18px;flex:none}
+.nav #prev{justify-self:start}.nav #next{justify-self:end}
+.nav #shuf{border-radius:999px;padding:11px 18px;font-size:.92rem;color:var(--muted);box-shadow:none;background:transparent}
+.nav #shuf:hover{color:var(--ink)}
+.nav #shuf.spin svg{animation:sp .5s}
+@keyframes sp{to{transform:rotate(360deg)}}
+.nav .btn.main{min-width:130px}
+.nav #prev{min-width:130px}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 1rem Cairo,Tahoma,sans-serif;padding:11px 18px;border-radius:13px;cursor:pointer;box-shadow:var(--shadow)}
+.btn:hover{border-color:var(--gold)}
+.btn.main{background:linear-gradient(160deg,var(--main),var(--main2));color:var(--onmain);border-color:var(--main2)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px 22px;box-shadow:var(--shadow)}
+.pq{font-family:Amiri,serif;font-size:1.55rem;line-height:1.7;margin:6px 0 12px}
+.opt{display:block;width:100%;text-align:start;margin:9px 0;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;padding:13px 16px;border-radius:14px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--gold)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.fb{margin-top:10px;font-size:.95rem;color:var(--muted)}
+.score{font-family:Amiri,serif;font-size:4rem;font-weight:700;color:var(--main);text-align:center;margin:8px 0;line-height:1.2}
+.note{margin-top:26px;color:var(--muted);font-size:.82rem;text-align:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.in,.prog i,.chev{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg class="orn" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="14" y="14" width="36" height="36"/><rect x="14" y="14" width="36" height="36" transform="rotate(45 32 32)"/><circle cx="32" cy="32" r="7"/></svg>
+<h1>مراجعة سبيلي</h1>
+<p class="sub">دليل التجويد للمبتدئين، رواية حفص عن عاصم من طريق الشاطبية</p>
+<div class="rule"></div>
+</header>
+<div class="bar">
+<div class="tabs" role="tablist">
+<button role="tab" id="t1" aria-selected="true">بطاقات</button>
+<button role="tab" id="t2" aria-selected="false">اختبار</button>
+</div>
+<div class="dd" id="dd">
+<button class="dd-btn" id="ddb" aria-haspopup="listbox" aria-expanded="false"><span><small>الباب</small><span id="ddl">كل الأبواب</span></span><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l5 5 5-5"/></svg></button>
+<ul class="dd-list" id="ddlist" role="listbox" tabindex="-1" hidden></ul>
+</div>
+</div>
+
+<section id="cards">
+<div class="prog"><i id="pg"></i></div>
+<p class="count" id="cnt"></p>
+<div class="card" id="card" tabindex="0" role="button" aria-label="اقلب البطاقة">
+<div class="in">
+<div class="face front"><span class="tag" id="tg1"></span><div class="q" id="cq"></div><span class="hint">اضغط للقلب</span></div>
+<div class="face back"><span class="tag" id="tg2"></span><div class="a" id="ca"></div></div>
+</div>
+</div>
+<div class="nav">
+<button class="btn" id="prev"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg>السابقة</button>
+<button class="btn" id="shuf" title="يعيد ترتيب البطاقات عشوائيًا"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h3c3 0 4 8 8 8h3M3 14h3c1.2 0 2-1 2.8-2.2M17 6h-3c-1.200 0-2 1-2.800 2.200M15 3.500L17.500 6 15 8.500M15 11.500L17.500 14 15 16.500"/></svg>ترتيب عشوائي</button>
+<button class="btn main" id="next">التالية<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4l-6 6 6 6"/></svg></button>
+</div>
+</section>
+
+<section id="quiz" hidden>
+<div class="panel" id="qp"></div>
+</section>
+
+<p class="note">للمراجعة فقط. تعلّم الأداء من مصحف مضبوط ومعلّم متقن، خصوصًا الغنة والقلقلة والإخفاء ومقادير المد.</p>
+</main>
+
+<script>
+const D=[
+[
+"الغنة",
+"كم مقدار الغنة مع النون والميم المشددتين؟",
+"حركتان، وهي ثابتة في الوصل والوقف.",
+[
+"حركة واحدة، وهي ثابتة في الوصل والوقف.",
+"أربع حركات، وهي ثابتة في الوصل والوقف.",
+"حركتان، وتسقط عند الوقف."
+]
+],
+[
+"الغنة",
+"من أين يخرج صوت الغنة؟",
+"من الخيشوم، أي التجويف الأنفي.",
+[
+"من أقصى الحلق.",
+"من طرف اللسان.",
+"من الشفتين."
+]
+],
+[
+"القلقلة",
+"ما حروف القلقلة؟",
+"ق، ط، ب، ج، د (قطب جد).",
+[
+"ق، ط، ب، ج، ت.",
+"ك، ط، ب، ج، د.",
+"ق، ض، ب، ز، د."
+]
+],
+[
+"القلقلة",
+"ما القلقلة؟",
+"صوت واضح قصير للحرف الساكن من غير إضافة حركة.",
+[
+"مد الحرف الساكن أربع حركات.",
+"إضافة فتحة قصيرة للحرف الساكن.",
+"إخراج الحرف من الخيشوم بغنة."
+]
+],
+[
+"علامات الوقف",
+"ماذا تعني علامة «ج»؟",
+"الوقف جائز: يجوز الوقف أو الوصل.",
+[
+"وقف لازم: يجب الوقف عندها.",
+"الوصل أولى: الوقف جائز لكن الوصل أفضل.",
+"لا تقف هنا اختيارًا."
+]
+],
+[
+"علامات الوقف",
+"ماذا تعني علامة «صلى»؟",
+"الوصل أولى: يجوز الوقف لكن الوصل أفضل.",
+[
+"الوقف أولى: يجوز الوصل لكن الوقف أفضل.",
+"الوقف جائز: يجوز الوقف أو الوصل.",
+"وقف لازم: يجب الوقف عندها."
+]
+],
+[
+"علامات الوقف",
+"ماذا تعني علامة «قلى»؟",
+"الوقف أولى: يجوز الوصل لكن الوقف أفضل.",
+[
+"الوصل أولى: يجوز الوقف لكن الوصل أفضل.",
+"الوقف جائز: يجوز الوقف أو الوصل.",
+"لا تقف هنا اختيارًا."
+]
+],
+[
+"علامات الوقف",
+"ماذا تعني علامة «لا»؟",
+"لا تقف هنا اختيارًا.",
+[
+"الوقف جائز: يجوز الوقف أو الوصل.",
+"وقف لازم: يجب الوقف عندها.",
+"الوصل أولى: يجوز الوقف لكن الوصل أفضل."
+]
+],
+[
+"الميم الساكنة",
+"حكم الميم الساكنة قبل الباء؟",
+"إخفاء شفوي بغنة حركتين.",
+[
+"إظهار شفوي من غير إطالة الغنة.",
+"إدغام شفوي في ميم مشددة.",
+"إقلاب إلى ميم مخفاة."
+]
+],
+[
+"الميم الساكنة",
+"حكم الميم الساكنة قبل ميم؟",
+"إدغام شفوي في ميم مشددة بغنة حركتين.",
+[
+"إخفاء شفوي بغنة حركتين.",
+"إظهار شفوي من غير إطالة الغنة.",
+"إدغام شفوي من غير غنة."
+]
+],
+[
+"الميم الساكنة",
+"حكم الميم الساكنة قبل باقي الحروف؟",
+"إظهار شفوي من غير إطالة الغنة.",
+[
+"إخفاء شفوي بغنة حركتين.",
+"إدغام شفوي بغنة حركتين.",
+"إخفاء شفوي من غير غنة."
+]
+],
+[
+"النون الساكنة",
+"ما حروف الإظهار؟",
+"ء، هـ، ع، ح، غ، خ (حروف الحلق الستة).",
+[
+"ي، ر، م، ل، و، ن.",
+"ء، هـ، ع، ح، ق، ك.",
+"ص، ذ، ث، ك، ج، ش."
+]
+],
+[
+"النون الساكنة",
+"ما العبارة التي تجمع حروف الإدغام؟",
+"يرملون.",
+[
+"قطب جد.",
+"خص ضغط قظ.",
+"ء، هـ، ع، ح، غ، خ."
+]
+],
+[
+"النون الساكنة",
+"الإدغام بغنة يكون مع أي حروف؟",
+"ي، ن، م، و.",
+[
+"ل، ر.",
+"ي، ر، م، ل.",
+"ب، م، ن، و."
+]
+],
+[
+"النون الساكنة",
+"الإدغام بغير غنة يكون مع أي حرفين؟",
+"ل، ر.",
+[
+"ي، و.",
+"ن، م.",
+"ي، ن."
+]
+],
+[
+"النون الساكنة",
+"ما حكم النون الساكنة أو التنوين قبل الباء؟",
+"إقلاب: ميم مخفاة بغنة حركتين.",
+[
+"إخفاء: غنة حركتين من غير تحويل.",
+"إدغام بغنة في الباء.",
+"إظهار النون بوضوح."
+]
+],
+[
+"النون الساكنة",
+"كم عدد حروف الإخفاء؟",
+"خمسة عشر حرفًا.",
+[
+"ستة أحرف.",
+"أربعة أحرف.",
+"ثمانية عشر حرفًا."
+]
+],
+[
+"التفخيم",
+"ما الحروف المفخمة دائمًا؟",
+"خ، ص، ض، غ، ط، ق، ظ (خص ضغط قظ).",
+[
+"خ، ص، ث، ع، ط، ك، ظ.",
+"ح، ص، ض، غ، د، ق، ز.",
+"خ، ص، ض، غ، ط، ك، ظ."
+]
+],
+[
+"التفخيم",
+"أي قاف أقوى تفخيمًا: «قال» أم «قيل»؟",
+"«قال» (مفتوحة وبعدها ألف) هي الأقوى، و«قيل» الأخف.",
+[
+"«قيل» هي الأقوى لأنها مكسورة، و«قال» الأخف.",
+"الاثنتان في القوة سواء.",
+"«قل» هي الأقوى، و«قال» الأخف."
+]
+],
+[
+"الراء",
+"متى تُفخَّم الراء؟",
+"إذا كانت مفتوحة أو مضمومة، مثل «ربّ».",
+[
+"إذا كانت مكسورة، مثل «رزقًا».",
+"في كل الأحوال من غير استثناء.",
+"إذا وقعت بعد ياء ساكنة عند الوقف."
+]
+],
+[
+"الراء",
+"متى تُرقَّق الراء؟",
+"إذا كانت مكسورة، مثل «رزقًا».",
+[
+"إذا كانت مفتوحة، مثل «ربّ».",
+"إذا كانت مضمومة، مثل «رُزقوا».",
+"لا تُرقَّق أبدًا."
+]
+],
+[
+"لام الجلالة",
+"حكم لام لفظ الجلالة في «قال الله»؟",
+"مفخمة لأنها بعد فتح.",
+[
+"مرققة لأنها بعد فتح.",
+"مرققة لأنها بعد كسر.",
+"تُدغم في اللام التي بعدها."
+]
+],
+[
+"لام الجلالة",
+"حكم لام لفظ الجلالة في «بسم الله»؟",
+"مرققة لأنها بعد كسر.",
+[
+"مفخمة لأنها بعد كسر.",
+"مفخمة لأنها بعد فتح.",
+"تُدغم في اللام التي بعدها."
+]
+],
+[
+"الهمزة",
+"متى تُنطق همزة الوصل؟",
+"عند البدء بالكلمة، وتسقط عند الوصل بما قبلها.",
+[
+"في الحالتين: عند البدء وعند الوصل.",
+"عند الوصل فقط، وتسقط عند البدء.",
+"لا تُنطق أبدًا."
+]
+],
+[
+"الهمزة",
+"ما حركة البدء بهمزة الوصل في «الـ» التعريف؟",
+"فتحة.",
+[
+"ضمة.",
+"كسرة.",
+"سكون."
+]
+],
+[
+"المد",
+"ما حروف المد؟",
+"ألف قبلها فتحة، وواو ساكنة قبلها ضمة، وياء ساكنة قبلها كسرة.",
+[
+"ألف قبلها كسرة، وواو ساكنة قبلها فتحة، وياء ساكنة قبلها ضمة.",
+"ألف وواو وياء بعد أي حركة.",
+"واو وياء متحركتان بعد فتحة."
+]
+],
+[
+"المد",
+"مقدار المد الطبيعي؟",
+"حركتان.",
+[
+"حركة واحدة.",
+"أربع حركات.",
+"ست حركات."
+]
+],
+[
+"المد",
+"مقدار المد المتصل والمنفصل في هذا الدليل؟",
+"أربع حركات.",
+[
+"حركتان.",
+"ست حركات.",
+"حركة واحدة."
+]
+],
+[
+"المد",
+"مقدار المد اللازم؟",
+"ست حركات.",
+[
+"حركتان.",
+"أربع حركات.",
+"ثلاث حركات."
+]
+],
+[
+"اللام الشمسية والقمرية",
+"ما حكم اللام في «الشمس»؟",
+"شمسية: تُدغم في الحرف التالي ويُشدَّد.",
+[
+"قمرية: تُنطق اللام واضحة.",
+"شمسية: تُنطق اللام واضحة مع التشديد.",
+"قمرية: تُدغم في الحرف التالي."
+]
+],
+[
+"اللام الشمسية والقمرية",
+"ما حكم اللام في «القمر»؟",
+"قمرية: تُنطق اللام واضحة.",
+[
+"شمسية: تُدغم في القاف ويُشدَّد.",
+"شمسية: تُنطق اللام واضحة.",
+"قمرية: تُدغم في الحرف التالي."
+]
+],
+[
+"لام الفعل والحرف",
+"ما حكم لام «قل» قبل الراء، مثل «قل ربي»؟",
+"إدغام في الراء من غير غنة.",
+[
+"إظهار اللام بوضوح.",
+"إدغام في الراء بغنة حركتين.",
+"إخفاء اللام بغنة."
+]
+],
+[
+"هاء الكناية",
+"متى تكون الصلة الكبرى في هذا الدليل؟",
+"إذا جاء بعد الهاء همزة قطع، وتُمد أربع حركات.",
+[
+"إذا جاء بعد الهاء حرف ساكن، وتُمد أربع حركات.",
+"إذا جاء بعد الهاء همزة قطع، وتُمد حركتين.",
+"عند الوقف على الهاء، وتُمد أربع حركات."
+]
+],
+[
+"هاء الكناية",
+"ما مقدار الصلة الصغرى؟",
+"حركتان، إذا كان بعد الهاء غير همزة القطع.",
+[
+"أربع حركات، إذا كان بعد الهاء غير همزة القطع.",
+"حركة واحدة في كل الأحوال.",
+"ست حركات عند الوصل."
+]
+]
+];
+const $=id=>document.getElementById(id);
+const chs=[...new Set(D.map(d=>d[0]))];
+let cur='';
+const items=[['','كل الأبواب',D.length],...chs.map(c=>[c,c,D.filter(d=>d[0]===c).length])];
+function renderDD(){$('ddlist').innerHTML=items.map(x=>'<li role="option" data-v="'+x[0]+'" aria-selected="'+(x[0]===cur)+'"><span>'+x[1]+'</span><span class="n">'+x[2]+'</span></li>').join('')}
+function toggleDD(o){$('dd').classList.toggle('open',o);$('ddlist').hidden=!o;$('ddb').setAttribute('aria-expanded',o)}
+$('ddb').onclick=e=>{e.stopPropagation();toggleDD($('ddlist').hidden)};
+$('ddlist').onclick=e=>{const li=e.target.closest('li');if(!li)return;cur=li.dataset.v;$('ddl').textContent=li.firstChild.textContent;renderDD();toggleDD(false);build()};
+document.addEventListener('click',e=>{if(!$('dd').contains(e.target))toggleDD(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleDD(false)});
+renderDD();
+let deck=[],i=0;
+function build(){deck=D.filter(d=>!cur||d[0]===cur);i=0;show();resetQuiz()}
+function show(){const d=deck[i];$('card').classList.remove('flip');$('cq').textContent=d[1];$('ca').textContent=d[2];$('tg1').textContent=$('tg2').textContent=d[0];$('cnt').textContent='البطاقة '+(i+1)+' من '+deck.length;$('pg').style.width=((i+1)/deck.length*100)+'%'}
+function go(n){i=(i+n+deck.length)%deck.length;show()}
+$('card').onclick=()=>$('card').classList.toggle('flip');
+$('card').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('card').classList.toggle('flip')}};
+$('next').onclick=()=>go(1);$('prev').onclick=()=>go(-1);
+$('shuf').onclick=()=>{deck.sort(()=>Math.random()-.5);i=0;show();const b=$('shuf');b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin')};
+function tab(n){$('cards').hidden=n!==1;$('quiz').hidden=n!==2;$('t1').setAttribute('aria-selected',n===1);$('t2').setAttribute('aria-selected',n===2)}
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>{tab(2)};
+let qs=[],qi=0,sc=0,done=false;
+function resetQuiz(){qs=[...deck].sort(()=>Math.random()-.5).slice(0,10);qi=0;sc=0;renderQ()}
+function renderQ(){
+const p=$('qp');
+if(qi>=qs.length){p.innerHTML='<div class="score">'+sc+' / '+qs.length+'</div><p style="text-align:center">'+(sc===qs.length?'ممتاز! أتقنت هذه الأسئلة.':'راجع البطاقات ثم أعد الاختبار.')+'</p><button class="btn main" style="width:100%" id="again">اختبار جديد</button>';$('again').onclick=resetQuiz;return}
+const d=qs[qi];
+const opts=[d[2],...d[3]].sort(()=>Math.random()-.5);
+done=false;
+p.innerHTML='<p class="count">السؤال '+(qi+1)+' من '+qs.length+' · '+d[0]+'</p><div class="pq">'+d[1]+'</div>'+opts.map(o=>'<button class="opt">'+o+'</button>').join('')+'<div class="fb" id="fb"></div>';
+p.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+if(done)return;done=true;
+const right=b.textContent===d[2];if(right)sc++;
+p.querySelectorAll('.opt').forEach(x=>{if(x.textContent===d[2])x.classList.add('ok')});
+if(!right)b.classList.add('bad');
+$('fb').innerHTML=(right?'إجابة صحيحة. ':'الصحيح: '+d[2]+' ')+'<br><button class="btn main" id="nx" style="margin-top:10px">'+(qi+1===qs.length?'النتيجة':'التالي')+'</button>';
+$('nx').onclick=()=>{qi++;renderQ()};
+});
+}
+build();
+</script>
+</body>
+</html>
