@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">سبيلي</title>
+  <desc id="desc">مصحف مفتوح يتوسطه طريق ذهبي نحو نجمة، على خلفية خضراء</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#126655"/><stop offset="1" stop-color="#063b35"/></linearGradient>
+    <linearGradient id="gold" x2=".9" y2="1"><stop stop-color="#f5df9a"/><stop offset="1" stop-color="#c69b48"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="22" y="22" width="468" height="468" rx="94" fill="none" stroke="#d7b76b" stroke-opacity=".28" stroke-width="2"/>
+  <path d="M116 185c51-15 94-1 126 24v157c-35-26-79-37-126-24z" fill="#f6f0dd"/>
+  <path d="M396 185c-51-15-94-1-126 24v157c35-26 79-37 126-24z" fill="#e4e8d6"/>
+  <path d="M96 211v149c57-14 106-3 146 24M416 211v149c-57-14-106-3-146 24" fill="none" stroke="url(#gold)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M148 229c24-3 44 2 62 12M148 263c24-3 44 2 62 12M364 229c-24-3-44 2-62 12M364 263c-24-3-44 2-62 12" fill="none" stroke="#127362" stroke-width="7" stroke-linecap="round" opacity=".5"/>
+  <path d="M255 385c-27-38-32-74-9-113 27-46 25-82 10-119" fill="none" stroke="url(#gold)" stroke-width="13" stroke-linecap="round"/>
+  <path d="m256 100 7 17 17 7-17 7-7 17-7-17-17-7 17-7z" fill="url(#gold)"/>
+</svg>

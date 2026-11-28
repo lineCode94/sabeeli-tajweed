@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مراجعة دليل سبيلي للتجويد</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0b5d52">
+<meta name="description" content="بطاقات واختبارات مبسطة لمراجعة التجويد. ثبّت سبيلي وراجع بدون إنترنت.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/sabeeli.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link href="./fonts/fonts.css" rel="stylesheet">
 <style>
 :root{--bg:#f3efe6;--bg2:#e8efe9;--surface:#fffdf8;--ink:#0d2b29;--muted:#62757200;--muted:#5f7370;--line:#dcd6c6;--main:#0b5d52;--main2:#0a4a42;--onmain:#fdf8ea;--gold:#b98a2e;--goldsoft:#f1e4c3;--ok:#1d7a46;--bad:#a8372c;--okbg:#e3f2e8;--badbg:#f7e2de;--shadow:0 1px 2px rgba(13,43,41,.06),0 10px 30px -12px rgba(13,43,41,.25);
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -13,9 +18,9 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 html{min-height:100%;scroll-padding-top:env(safe-area-inset-top,0px);background:linear-gradient(180deg,var(--bg2),var(--bg) 340px) no-repeat,var(--bg)}
 *{box-sizing:border-box}
 body{margin:0;background:transparent;color:var(--ink);font-family:Cairo,Tahoma,sans-serif;line-height:1.7;min-height:100%}
-main{max-width:660px;margin:0 auto;padding:28px 18px 48px}
+main{width:100%;max-width:660px;margin:0 auto;padding:28px 18px 48px;min-width:0}
 header{text-align:center;padding:10px 0 22px}
-.orn{display:block;margin:0 auto 6px;width:54px;height:54px;color:var(--gold)}
+.orn{display:block;margin:0 auto 12px;width:72px;height:72px;border-radius:20px}
 h1{font-family:Amiri,'Times New Roman',serif;font-size:2.6rem;line-height:1.2;margin:0;color:var(--ink);font-weight:700}
 .sub{color:var(--muted);margin:6px 0 0;font-size:.95rem}
 .rule{height:1px;margin:18px auto 0;width:140px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
@@ -29,20 +34,36 @@ h1{font-family:Amiri,'Times New Roman',serif;font-size:2.6rem;line-height:1.2;ma
 .dd-btn small{display:block;font-weight:400;color:var(--muted);font-size:.72rem;line-height:1.2}
 .chev{width:18px;height:18px;flex:none;color:var(--gold);transition:transform .2s}
 .dd.open .chev{transform:rotate(180deg)}
-.dd-list{position:absolute;top:calc(100% + 8px);inset-inline:0;z-index:20;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px -15px rgba(8,26,24,.45);padding:6px;max-height:min(340px,55vh);overflow:auto;margin:0;list-style:none}
-.dd-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:10px;cursor:pointer;font-size:.97rem}
-.dd-list li:hover,.dd-list li.act{background:var(--goldsoft)}
-.dd-list li[aria-selected=true]{color:var(--main);font-weight:700}
-.dd-list li[aria-selected=true]::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);margin-inline-end:-2px}
-.dd-list .n{margin-inline-start:auto;font-size:.78rem;color:var(--muted);background:var(--bg);border-radius:20px;padding:0 9px}
+.dd-menu{position:absolute;top:calc(100% + 10px);inset-inline:0;z-index:20;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px -15px rgba(8,26,24,.5);padding:12px;isolation:isolate}
+.dd-search{width:100%;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:.9rem;padding:8px 12px;margin-bottom:10px;outline-offset:2px}
+.dd-search::placeholder{color:var(--muted)}
+.dd-list{padding:0 0 0 5px;max-height:min(310px,45dvh);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--gold) transparent;margin:0;list-style:none}
+.dd-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:10px 12px;border-radius:10px;cursor:pointer;font-size:.92rem;border:1px solid transparent;margin-block:2px;transition:background .15s,border-color .15s}
+.dd-list li:hover,.dd-list li:focus-visible{background:var(--bg2);outline-offset:-2px}
+.dd-list li[aria-selected=true]{background:var(--bg2);border-color:var(--gold);color:var(--ink);font-weight:700}
+.dd-list .check{width:18px;flex:none;color:var(--gold);visibility:hidden;font-family:Tahoma,sans-serif}
+.dd-list li[aria-selected=true] .check{visibility:visible}
+.dd-list .n{margin-inline-start:auto;font-size:.75rem;color:var(--muted);border:1px solid var(--line);border-radius:7px;min-width:26px;text-align:center;padding:0 6px}
+.dd-empty{margin:12px;color:var(--muted);font-size:.9rem;text-align:center}
+html{scrollbar-width:thin;scrollbar-color:var(--muted) var(--bg)}
+@supports selector(::-webkit-scrollbar){
+ html,.dd-list{scrollbar-width:auto;scrollbar-color:auto}
+ ::-webkit-scrollbar{width:5px;height:5px}
+ ::-webkit-scrollbar-track{background:var(--bg)}
+ ::-webkit-scrollbar-thumb{background:var(--muted);border-radius:99px}
+ .dd-list::-webkit-scrollbar{width:3px}
+ .dd-list::-webkit-scrollbar-track{background:transparent;margin:8px 0}
+ .dd-list::-webkit-scrollbar-thumb{background:var(--gold);border-radius:99px}
+ .dd-list::-webkit-scrollbar-button{display:none;width:0;height:0}
+}
 button:focus-visible,.card:focus-visible,.dd-list:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .prog{height:5px;border-radius:5px;background:var(--line);overflow:hidden;margin:2px 0 8px}
 .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--main));transition:width .3s}
 .count{color:var(--muted);font-size:.88rem;margin:0 0 10px}
-.card{perspective:1100px;height:290px;cursor:pointer;margin-bottom:16px}
-.in{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.card{perspective:1100px;cursor:pointer;margin-bottom:16px;min-width:0}
+.in{position:relative;width:100%;display:grid;transition:transform .55s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
 .card.flip .in{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:30px 26px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:auto;box-shadow:var(--shadow)}
+.face{position:relative;grid-area:1/1;min-height:290px;min-width:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:62px 26px 52px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow-wrap:anywhere;box-shadow:var(--shadow)}
 .front{background:var(--surface);border:1px solid var(--line)}
 .front::before{content:"";position:absolute;inset:9px;border:1px solid var(--gold);border-radius:15px;opacity:.55;pointer-events:none}
 .back{transform:rotateY(180deg);background:linear-gradient(155deg,var(--main),var(--main2));color:var(--onmain)}
@@ -52,16 +73,16 @@ button:focus-visible,.card:focus-visible,.dd-list:focus-visible{outline:3px soli
 .q{font-family:Amiri,serif;font-size:1.7rem;line-height:1.65}
 .a{font-family:Amiri,serif;font-size:1.5rem;line-height:1.7}
 .hint{position:absolute;bottom:20px;font-size:.78rem;color:var(--muted)}
-.nav{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:center}
 .nav .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px}
 .nav .btn svg{width:18px;height:18px;flex:none}
-.nav #prev{justify-self:start}.nav #next{justify-self:end}
-.nav #shuf{border-radius:999px;padding:11px 18px;font-size:.92rem;color:var(--muted);box-shadow:none;background:transparent}
+.nav #prev{grid-column:1;grid-row:1}.nav #next{grid-column:2;grid-row:1}
+.nav #shuf{grid-column:1/-1;grid-row:2;justify-self:center;border-radius:999px;padding:9px 18px;font-size:.92rem;color:var(--muted);box-shadow:none;background:transparent}
 .nav #shuf:hover{color:var(--ink)}
 .nav #shuf.spin svg{animation:sp .5s}
 @keyframes sp{to{transform:rotate(360deg)}}
-.nav .btn.main{min-width:130px}
-.nav #prev{min-width:130px}
+.nav .btn{min-width:0;width:100%;padding:11px 12px;white-space:nowrap}
+.nav #shuf{width:auto;max-width:100%}
 .btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 1rem Cairo,Tahoma,sans-serif;padding:11px 18px;border-radius:13px;cursor:pointer;box-shadow:var(--shadow)}
 .btn:hover{border-color:var(--gold)}
 .btn.main{background:linear-gradient(160deg,var(--main),var(--main2));color:var(--onmain);border-color:var(--main2)}
@@ -74,6 +95,26 @@ button:focus-visible,.card:focus-visible,.dd-list:focus-visible{outline:3px soli
 .fb{margin-top:10px;font-size:.95rem;color:var(--muted)}
 .score{font-family:Amiri,serif;font-size:4rem;font-weight:700;color:var(--main);text-align:center;margin:8px 0;line-height:1.2}
 .note{margin-top:26px;color:var(--muted);font-size:.82rem;text-align:center}
+.app-tools{margin-top:26px;border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:18px}
+.app-tools h2{font-size:1.05rem;margin:0 0 6px}
+.app-tools p{margin:6px 0;color:var(--muted);font-size:.9rem}
+.app-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.app-actions .btn{flex:1 1 170px;min-width:0;font-size:.9rem;text-align:center;text-decoration:none}
+.offline-status{font-size:.85rem!important}
+.install-help{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.install-help ol{margin:8px 0;padding-inline-start:22px;font-size:.9rem}
+@media(max-width:480px){
+ main{padding:18px 16px 32px}header{padding:6px 0 20px}
+ h1{font-size:2.2rem;line-height:1.4}.sub{font-size:.88rem}
+ .bar{display:grid;grid-template-columns:minmax(0,1fr)}
+ .tabs,.dd{min-width:0;width:100%}.dd-btn{min-height:54px}
+ .q{font-size:1.55rem}.a{font-size:1.4rem}
+ .face{min-height:270px;padding:58px 22px 48px}
+ .panel{padding:20px 16px}.pq{font-size:1.4rem}
+ .nav{gap:8px}.nav .btn{font-size:.95rem}
+ .app-tools{padding:16px}.note{font-size:.85rem}
+}
+@media(max-width:340px){main{padding-inline:12px}.nav .btn{padding-inline:8px}.nav .btn svg{width:16px}}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){.in,.prog i,.chev{transition:none}}
 </style>
@@ -81,7 +122,7 @@ button:focus-visible,.card:focus-visible,.dd-list:focus-visible{outline:3px soli
 <body>
 <main>
 <header>
-<svg class="orn" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="14" y="14" width="36" height="36"/><rect x="14" y="14" width="36" height="36" transform="rotate(45 32 32)"/><circle cx="32" cy="32" r="7"/></svg>
+<img class="orn" src="./icons/sabeeli.svg" alt="شعار سبيلي" width="72" height="72">
 <h1>مراجعة سبيلي</h1>
 <p class="sub">دليل التجويد للمبتدئين، رواية حفص عن عاصم من طريق الشاطبية</p>
 <div class="rule"></div>
@@ -92,8 +133,8 @@ button:focus-visible,.card:focus-visible,.dd-list:focus-visible{outline:3px soli
 <button role="tab" id="t2" aria-selected="false">اختبار</button>
 </div>
 <div class="dd" id="dd">
-<button class="dd-btn" id="ddb" aria-haspopup="listbox" aria-expanded="false"><span><small>الباب</small><span id="ddl">كل الأبواب</span></span><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l5 5 5-5"/></svg></button>
-<ul class="dd-list" id="ddlist" role="listbox" tabindex="-1" hidden></ul>
+<button class="dd-btn" id="ddb" aria-haspopup="listbox" aria-expanded="false" aria-controls="ddlist"><span><small>باب المراجعة</small><span id="ddl">كل الأبواب</span></span><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l5 5 5-5"/></svg></button>
+<div class="dd-menu" id="ddmenu" hidden><input class="dd-search" id="ddsearch" type="search" placeholder="ابحث عن باب…" aria-label="ابحث عن باب" autocomplete="off"><ul class="dd-list" id="ddlist" role="listbox" aria-label="أبواب المراجعة"></ul><p class="dd-empty" id="ddempty" hidden>لا يوجد باب بهذا الاسم.</p></div>
 </div>
 </div>
 
@@ -117,6 +158,13 @@ button:focus-visible,.card:focus-visible,.dd-list:focus-visible{outline:3px soli
 <div class="panel" id="qp"></div>
 </section>
 
+<section class="app-tools" id="app-tools" aria-labelledby="app-title">
+<h2 id="app-title">سبيلي معاك، حتى من غير نت</h2>
+<p>ثبّته على الموبايل، أو حمّل نسخة تفتحها مباشرة بدون إنترنت.</p>
+<p class="offline-status" id="offline-status" role="status">افتح الصفحة بالإنترنت مرة واحدة لتجهيز المراجعة أوفلاين.</p>
+<div class="app-actions"><button class="btn main" id="install-app">تثبيت على الموبايل</button><a class="btn" id="download-app" href="./sabeeli-offline.html" download="sabeeli-offline.html">تحميل نسخة أوفلاين</a></div>
+<div class="install-help" id="install-help" hidden><p>لو زر التثبيت مش متاح في متصفحك:</p><ol><li>أندرويد: افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li><li>آيفون: افتح الرابط في Safari، ثم «مشاركة» وبعدها «إضافة إلى الشاشة الرئيسية».</li></ol><p>انتظر ظهور «جاهز للعمل بدون إنترنت» قبل فصل النت.</p></div>
+</section>
 <p class="note">للمراجعة فقط. تعلّم الأداء من مصحف مضبوط ومعلّم متقن، خصوصًا الغنة والقلقلة والإخفاء ومقادير المد.</p>
 </main>
 
@@ -467,10 +515,19 @@ const $=id=>document.getElementById(id);
 const chs=[...new Set(D.map(d=>d[0]))];
 let cur='';
 const items=[['','كل الأبواب',D.length],...chs.map(c=>[c,c,D.filter(d=>d[0]===c).length])];
-function renderDD(){$('ddlist').innerHTML=items.map(x=>'<li role="option" data-v="'+x[0]+'" aria-selected="'+(x[0]===cur)+'"><span>'+x[1]+'</span><span class="n">'+x[2]+'</span></li>').join('')}
-function toggleDD(o){$('dd').classList.toggle('open',o);$('ddlist').hidden=!o;$('ddb').setAttribute('aria-expanded',o)}
-$('ddb').onclick=e=>{e.stopPropagation();toggleDD($('ddlist').hidden)};
-$('ddlist').onclick=e=>{const li=e.target.closest('li');if(!li)return;cur=li.dataset.v;$('ddl').textContent=li.firstChild.textContent;renderDD();toggleDD(false);build()};
+function renderDD(){
+ const query=$('ddsearch').value.trim();
+ const shown=items.filter(x=>x[1].includes(query));
+ $('ddlist').innerHTML=shown.map(x=>'<li role="option" tabindex="0" data-v="'+x[0]+'" aria-selected="'+(x[0]===cur)+'"><span class="check" aria-hidden="true">✓</span><span>'+x[1]+'</span><span class="n" aria-label="'+x[2]+' بطاقة">'+x[2]+'</span></li>').join('');
+ $('ddempty').hidden=shown.length>0;
+}
+function toggleDD(o){$('dd').classList.toggle('open',o);$('ddmenu').hidden=!o;$('ddb').setAttribute('aria-expanded',o);if(o){$('ddsearch').value='';renderDD();$('ddlist').scrollTop=0}}
+$('ddb').onclick=e=>{e.stopPropagation();toggleDD($('ddmenu').hidden)};
+function selectChapter(li){cur=li.dataset.v;$('ddl').textContent=items.find(x=>x[0]===cur)[1];renderDD();toggleDD(false);build();$('ddb').focus()}
+$('ddlist').onclick=e=>{const li=e.target.closest('[role=option]');if(li)selectChapter(li)};
+$('ddsearch').oninput=renderDD;
+$('ddsearch').onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();$('ddlist').querySelector('[role=option]')?.focus()}};
+$('ddlist').onkeydown=e=>{const li=e.target.closest('[role=option]');if(!li)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();selectChapter(li)}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();(e.key==='ArrowDown'?li.nextElementSibling:li.previousElementSibling)?.focus()}};
 document.addEventListener('click',e=>{if(!$('dd').contains(e.target))toggleDD(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleDD(false)});
 renderDD();
@@ -504,5 +561,6 @@ $('nx').onclick=()=>{qi++;renderQ()};
 }
 build();
 </script>
+<script src="./pwa.js" defer></script>
 </body>
 </html>
