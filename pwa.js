@@ -11,6 +11,7 @@
   let promptEvent;
   let ready = false;
   function updateStatus() {
+    status.hidden = ready;
     status.textContent = ready
       ? (navigator.onLine ? 'جاهز للعمل بدون إنترنت. البطاقات والاختبار والخطوط محفوظة على جهازك.' : 'أنت الآن بدون إنترنت. البطاقات والاختبار شغّالين.')
       : 'جاري تجهيز المراجعة بدون إنترنت… انتظر لحظات.';
@@ -42,9 +43,11 @@
       ready = true;
       updateStatus();
     }).catch(() => {
-      status.textContent = 'التجهيز أوفلاين لم يكتمل. أعد فتح الصفحة بالإنترنت وحاول مرة أخرى.';
+      status.hidden = false;
+      status.textContent = 'افتحه بالنت مرة لتجهيزه أوفلاين.';
     });
   } else {
-    status.textContent = 'استخدم متصفحًا حديثًا يدعم التشغيل بدون إنترنت، وافتح الصفحة بالإنترنت أول مرة.';
+    status.hidden = false;
+    status.textContent = 'استخدم متصفحًا حديثًا للتشغيل أوفلاين.';
   }
 })();

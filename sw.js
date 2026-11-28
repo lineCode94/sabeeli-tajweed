@@ -1,4 +1,4 @@
-const CACHE = 'sabeeli-v4';
+const CACHE = 'sabeeli-v5';
 const BASE = new URL('./', self.location.href);
 const HOME = new URL('./', BASE).href;
 const FILES = [
