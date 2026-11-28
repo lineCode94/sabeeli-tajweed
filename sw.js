@@ -1,8 +1,8 @@
-const CACHE = 'sabeeli-v3';
+const CACHE = 'sabeeli-v4';
 const BASE = new URL('./', self.location.href);
 const HOME = new URL('./', BASE).href;
 const FILES = [
-  './', './index.html', './pwa.js', './manifest.webmanifest', './sabeeli-offline.html',
+  './', './index.html', './pwa.js', './manifest.webmanifest',
   './fonts/fonts.css', './fonts/cairo-400.ttf', './fonts/cairo-600.ttf',
   './fonts/cairo-700.ttf', './fonts/amiri-400.ttf', './fonts/amiri-700.ttf',
   './icons/sabeeli.svg', './icons/icon-192.png', './icons/icon-512.png',

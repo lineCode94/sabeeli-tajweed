@@ -2,6 +2,12 @@
   const status = document.getElementById('offline-status');
   const install = document.getElementById('install-app');
   const help = document.getElementById('install-help');
+  const tools = document.getElementById('app-tools');
+  const smallScreen = matchMedia('(max-width: 767px)');
+  const mobileDevice = navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  function updateMobileOption() { tools.hidden = !mobileDevice && !smallScreen.matches; }
+  updateMobileOption();
+  smallScreen.addEventListener('change', updateMobileOption);
   let promptEvent;
   let ready = false;
   function updateStatus() {
@@ -36,9 +42,9 @@
       ready = true;
       updateStatus();
     }).catch(() => {
-      status.textContent = 'التجهيز أوفلاين لم يكتمل. أعد فتح الصفحة بالإنترنت، أو حمّل نسخة أوفلاين.';
+      status.textContent = 'التجهيز أوفلاين لم يكتمل. أعد فتح الصفحة بالإنترنت وحاول مرة أخرى.';
     });
   } else {
-    status.textContent = 'يمكنك تحميل نسخة أوفلاين وفتحها مباشرة من جهازك.';
+    status.textContent = 'استخدم متصفحًا حديثًا يدعم التشغيل بدون إنترنت، وافتح الصفحة بالإنترنت أول مرة.';
   }
 })();
