@@ -95,13 +95,17 @@ button:focus-visible,.card:focus-visible,.dd-list:focus-visible{outline:3px soli
 .fb{margin-top:10px;font-size:.95rem;color:var(--muted)}
 .score{font-family:Amiri,serif;font-size:4rem;font-weight:700;color:var(--main);text-align:center;margin:8px 0;line-height:1.2}
 .note{margin-top:26px;color:var(--muted);font-size:.82rem;text-align:center}
-.app-tools{margin-top:26px;border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:18px}
-.app-tools h2{font-size:1.05rem;margin:0 0 6px}
-.app-tools p{margin:6px 0;color:var(--muted);font-size:.9rem}
-.app-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.app-actions .btn{flex:1 1 170px;min-width:0;font-size:.9rem;text-align:center;text-decoration:none}
-.offline-status{font-size:.85rem!important}
-.install-help{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.app-tools{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));z-index:60;display:grid;grid-template-columns:42px minmax(0,1fr) auto 24px;align-items:center;gap:10px;border:1px solid var(--line);border-radius:20px;background:var(--surface);padding:14px;box-shadow:0 12px 36px rgba(0,0,0,.22)}
+.app-tools .app-icon{width:42px;height:42px;border-radius:12px}
+.app-tools h2{font-size:1rem;margin:0;line-height:1.6}
+.app-tools p{margin:2px 0 0;color:var(--muted);font-size:.8rem}
+.app-tools .install-button{background:var(--gold);color:#17241d;border:0;border-radius:12px;font:700 .85rem Cairo,Tahoma,sans-serif;min-height:44px;padding:9px 12px;white-space:nowrap;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.install-button svg{width:17px;height:17px;flex:none}
+.dismiss-install{border:0;background:none;color:var(--muted);padding:0;width:28px;height:44px;font-size:24px;cursor:pointer}
+.offline-status,.install-help{grid-column:1/-1}
+.offline-status{font-size:.8rem!important}
+.install-banner-visible main{padding-top:128px}
+.install-help{margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}
 .install-help ol{margin:8px 0;padding-inline-start:22px;font-size:.9rem}
 @media(max-width:480px){
  main{padding:18px 16px 32px}header{padding:6px 0 20px}
@@ -112,7 +116,7 @@ button:focus-visible,.card:focus-visible,.dd-list:focus-visible{outline:3px soli
  .face{min-height:270px;padding:58px 22px 48px}
  .panel{padding:20px 16px}.pq{font-size:1.4rem}
  .nav{gap:8px}.nav .btn{font-size:.95rem}
- .app-tools{padding:16px}.note{font-size:.85rem}
+ .app-tools{padding:12px;gap:8px;grid-template-columns:36px minmax(0,1fr) auto 24px}.app-tools .app-icon{width:36px;height:36px}.app-tools .install-button{padding-inline:10px;font-size:.8rem}.note{font-size:.85rem}
 }
 @media(max-width:340px){main{padding-inline:12px}.nav .btn{padding-inline:8px}.nav .btn svg{width:16px}}
 [hidden]{display:none!important}
@@ -159,10 +163,12 @@ button:focus-visible,.card:focus-visible,.dd-list:focus-visible{outline:3px soli
 </section>
 
 <section class="app-tools" id="app-tools" aria-labelledby="app-title" hidden>
-<h2 id="app-title">ثبّته واشتغل من غير نت</h2>
+<img class="app-icon" src="./icons/icon-192.png" alt="" width="42" height="42">
+<div><h2 id="app-title">سبيلي</h2><p>يشتغل من غير نت</p></div>
+<button class="install-button" id="install-app">ثبّت التطبيق<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button class="dismiss-install" id="dismiss-install" aria-label="إغلاق رسالة التثبيت">×</button>
 <p class="offline-status" id="offline-status" role="status" hidden></p>
-<div class="app-actions"><button class="btn main" id="install-app">تثبيت على الموبايل</button></div>
-<div class="install-help" id="install-help" hidden><p>لو زر التثبيت مش متاح في متصفحك:</p><ol><li>أندرويد: افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li><li>آيفون: افتح الرابط في Safari، ثم «مشاركة» وبعدها «إضافة إلى الشاشة الرئيسية».</li></ol><p>انتظر ظهور «جاهز للعمل بدون إنترنت» قبل فصل النت.</p></div>
+<div class="install-help" id="install-help" hidden><p>أندرويد: قائمة المتصفح ← تثبيت التطبيق.</p><p>آيفون: Safari ← مشاركة ← إضافة إلى الشاشة الرئيسية.</p></div>
 </section>
 <p class="note">للمراجعة فقط. تعلّم الأداء من مصحف مضبوط ومعلّم متقن، خصوصًا الغنة والقلقلة والإخفاء ومقادير المد.</p>
 </main>

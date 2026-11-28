@@ -5,29 +5,63 @@
   const tools = document.getElementById('app-tools');
   const smallScreen = matchMedia('(max-width: 767px)');
   const mobileDevice = navigator.userAgentData?.mobile || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  function updateMobileOption() { tools.hidden = !mobileDevice && !smallScreen.matches; }
+  const standalone = matchMedia('(display-mode: standalone)');
+  let installedHere = false;
+  let dismissed = false;
+  try {
+    installedHere = localStorage.getItem('sabeeli-installed') === 'yes';
+    dismissed = sessionStorage.getItem('sabeeli-install-dismissed') === 'yes';
+  } catch {}
+  function installed() { return standalone.matches || navigator.standalone === true; }
+  function updateMobileOption() {
+    const visible = (mobileDevice || smallScreen.matches) && !installedHere && !installed() && !dismissed;
+    tools.hidden = !visible;
+    document.body.classList.toggle('install-banner-visible', visible);
+  }
+  function rememberInstallation() {
+    installedHere = true;
+    try { localStorage.setItem('sabeeli-installed', 'yes'); } catch {}
+    help.hidden = true;
+    updateMobileOption();
+  }
+  if (installed()) rememberInstallation();
   updateMobileOption();
   smallScreen.addEventListener('change', updateMobileOption);
+  standalone.addEventListener('change', () => {
+    if (installed()) rememberInstallation(); else updateMobileOption();
+  });
+  window.addEventListener('pageshow', () => {
+    try { installedHere = localStorage.getItem('sabeeli-installed') === 'yes' || installedHere; } catch {}
+    if (installed()) rememberInstallation(); else updateMobileOption();
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === 'sabeeli-installed' && event.newValue === 'yes') rememberInstallation();
+  });
+  document.getElementById('dismiss-install').addEventListener('click', () => {
+    dismissed = true;
+    try { sessionStorage.setItem('sabeeli-install-dismissed', 'yes'); } catch {}
+    updateMobileOption();
+  });
   let promptEvent;
   let ready = false;
   function updateStatus() {
     status.hidden = ready;
     status.textContent = ready
       ? (navigator.onLine ? 'جاهز للعمل بدون إنترنت. البطاقات والاختبار والخطوط محفوظة على جهازك.' : 'أنت الآن بدون إنترنت. البطاقات والاختبار شغّالين.')
-      : 'جاري تجهيز المراجعة بدون إنترنت… انتظر لحظات.';
+      : 'جاري التجهيز أوفلاين…';
   }
-  function installed() {
-    return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  }
-  if (installed()) install.hidden = true;
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
     promptEvent = event;
+    if (!installed()) {
+      installedHere = false;
+      try { localStorage.removeItem('sabeeli-installed'); } catch {}
+      updateMobileOption();
+    }
   });
   window.addEventListener('appinstalled', () => {
     promptEvent = null;
-    install.hidden = true;
-    help.hidden = true;
+    rememberInstallation();
   });
   install.addEventListener('click', async () => {
     if (!promptEvent) { help.hidden = !help.hidden; return; }
