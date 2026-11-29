@@ -1,0 +1,33 @@
+{
+  "id": "./sabeely.html",
+  "name": "سبيلي - دليل تعلم التجويد",
+  "short_name": "سبيلي",
+  "description": "دليل مصوّر لتعلم التجويد مع أبيات الحفظ وبطاقات المراجعة والاختبارات.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./sabeely.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#081a18",
+  "theme_color": "#0b5d52",
+  "icons": [
+    {
+      "src": "./app/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./app/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./app/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
