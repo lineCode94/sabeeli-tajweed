@@ -1,7 +1,7 @@
-const CACHE = 'sabeely-guide-v4';
+const CACHE = 'sabeely-guide-v5';
 const BASE = new URL('./', self.location.href);
 const HOME = new URL('./sabeely.html', BASE).href;
-const FILES = ['./sabeely.html', './sabeely.webmanifest', './app/icons/sabeeli.svg', './app/icons/icon-192.png', './app/icons/icon-512.png', './app/icons/icon-maskable-512.png', './app/icons/apple-touch-icon.png'].map(path => new URL(path, BASE).href);
+const FILES = ['./', './index.html', './sabeely.html', './sabeely.webmanifest', './app/icons/sabeeli.svg', './app/icons/icon-192.png', './app/icons/icon-512.png', './app/icons/icon-maskable-512.png', './app/icons/apple-touch-icon.png'].map(path => new URL(path, BASE).href);
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
